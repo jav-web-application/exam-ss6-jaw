@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết sách</title>
+</head>
+<body>
+<h2>Chi tiết sách</h2>
+<div th:if="${book != null}">
+    <p><strong>ID:</strong> <span th:text="${book.id}"></span></p>
+    <p><strong>Tên sách:</strong> <span th:text="${book.nameBook}"></span></p>
+    <p><strong>Tác giả:</strong> <span th:text="${book.nameAuthor}"></span></p>
+    <p><strong>Giá bán:</strong> <span th:text="${book.price}"></span></p>
+</div>
+<div th:if="${book == null}">
+    <p>Không tìm thấy sách với mã số yêu cầu.</p>
+</div>
+<a th:href="@{/books}">Quay lại danh sách</a>
+</body>
+</html>
